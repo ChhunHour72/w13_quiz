@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:quiz_2/ui/groceries/tab/search.dart';
 import '../../data/mock_grocery_repository.dart';
 import '../../models/grocery.dart';
 import 'grocery_form.dart';
+import '../groceries/tab/search.dart';
 
 class GroceryList extends StatefulWidget {
   const GroceryList({super.key});
@@ -10,7 +12,10 @@ class GroceryList extends StatefulWidget {
   State<GroceryList> createState() => _GroceryListState();
 }
 
+enum GroceryTab { groceryTab, searchtab}
 class _GroceryListState extends State<GroceryList> {
+
+    GroceryTab _currentab = GroceryTab.groceryTab;
 
   void onCreate() async {
     // Navigate to the form screen using the Navigator push
@@ -43,7 +48,12 @@ class _GroceryListState extends State<GroceryList> {
         title: const Text('Your Groceries'),
         actions: [IconButton(onPressed: onCreate, icon: const Icon(Icons.add))],
       ),
-      body: content,
+      body: IndexedStack(
+        index: _currentab.index,
+        children: [
+          Search(groceryLabel: widget.groceryLabel),
+        ],
+      ),
     );
   }
 }
